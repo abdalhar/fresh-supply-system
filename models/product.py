@@ -13,4 +13,4 @@ class ProductModel(Base):
     quantity = Column(Integer, default=0)
     max_temperature = Column(Float, nullable=False)
     expiry_date = Column(DateTime, nullable=False)
-    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    created_at = Column(DateTime, default=lambda: datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None))
